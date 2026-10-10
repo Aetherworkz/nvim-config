@@ -1,11 +1,8 @@
--- lua/theme.lua
-
 local ACTIVE_THEME = "kanagawa"
 
 local M = {}
 
 local themes = {
-    spaceduck = "spaceduck",
     kanagawa = "kanagawa",
     eldritch = "eldritch",
 }

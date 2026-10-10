@@ -12,18 +12,20 @@ wk.add({
     { "<leader>f", group = "find" },
     { "<leader>g", group = "git" },
     { "<leader>l", group = "lsp" },
-    { "<leader>u", group = "ui" },
     { "<leader>w", group = "window" },
+    { "gs",        group = "surround" },
 })
 
--- Telescope
+-- Finding stuff
 wk.add({
-    { "<leader>ff", "<cmd>Telescope find_files<cr>",           desc = "Find Files" },
-    { "<leader>fg", "<cmd>Telescope live_grep<cr>",            desc = "Live Grep" },
-    { "<leader>fB", "<cmd>Telescope buffers<cr>",              desc = "Buffers" },
-    { "<leader>fh", "<cmd>Telescope help_tags<cr>",            desc = "Help Tags" },
-    { "<leader>fr", "<cmd>Telescope oldfiles<cr>",             desc = "Recent Files" },
-    { "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Document Symbols" },
+    { "<leader>ff", function() Snacks.picker.files() end,       desc = "Find Files" },
+    { "<leader>fg", function() Snacks.picker.grep() end,        desc = "Live Grep" },
+    { "<leader>fl", function() Snacks.picker.lines() end,       desc = "Search Lines in Buffer" },
+    { "<leader>fB", function() Snacks.picker.buffers() end,     desc = "Buffers" },
+    { "<leader>fh", function() Snacks.picker.help() end,        desc = "Help Pages" },
+    { "<leader>fr", function() Snacks.picker.recent() end,      desc = "Recent Files" },
+    { "<leader>fs", function() Snacks.picker.lsp_symbols() end, desc = "Document Symbols" },
+    { "<leader>ft", function() Snacks.terminal.toggle() end,    desc = "Terminal" },
 })
 
 -- LSP
@@ -40,18 +42,29 @@ wk.add({
     { "<leader>l]", function() vim.diagnostic.jump({ count =  1, float = true }) end, desc = "Next Diagnostic" },
 })
 
+-- Window / splits
+wk.add({
+    { "<leader>ws", "<cmd>vsplit<cr>", desc = "Split Vertical" },
+    { "<leader>wh", "<cmd>split<cr>",  desc = "Split Horizontal" },
+})
+
 -- Dashboard
 wk.add({
     { "<leader>h", function() Snacks.dashboard.open() end, desc = "Dashboard" },
 })
 
 -- Misc normal mode
-vim.keymap.set("n", "<leader>w", ":update<CR>",  { desc = "Save current buffer" })
+-- NOTE: autowriteall + the BufLeave/FocusLost autocmd in init.lua already save
+-- for you most of the time. This is just a manual "force it now" escape hatch.
+vim.keymap.set("n", "<leader>W", ":update<CR>",  { desc = "Save current buffer" })
 vim.keymap.set("v", "<leader>s", ":sort<CR>",    { desc = "Sort highlighted section" })
 
--- Splits + nav
-vim.keymap.set("n", "<leader>vv", "<cmd>vsplit<cr>", { desc = "Vertical Split" })
-vim.keymap.set("n", "<leader>vh", "<cmd>split<cr>",  { desc = "Horizontal Split" })
+-- Toggle terminal from anywhere, including while typing inside it
+-- (leader-based mappings can't fire from terminal-insert mode, since
+-- keystrokes there go straight to the shell)
+vim.keymap.set({ "n", "t" }, "<C-t>", function() Snacks.terminal.toggle() end, { desc = "Toggle Terminal" })
+
+-- Nav between splits
 vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-j>", "<C-w>j")
 vim.keymap.set("n", "<C-k>", "<C-w>k")

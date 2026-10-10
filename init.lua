@@ -14,7 +14,9 @@ vim.o.timeoutlen = 50
 vim.opt.tabstop     = 4
 vim.opt.shiftwidth  = 4
 vim.opt.expandtab   = true
-vim.opt.smartindent = true
+
+-- Keep this one off
+vim.opt.smartindent = false
 
 vim.g.mapleader      = " "
 vim.g.maplocalleader = " "
@@ -27,18 +29,16 @@ vim.opt.incsearch  = true
 vim.opt.scrolloff  = 8
 
 vim.pack.add({
-    { src = "https://github.com/pineapplegiant/spaceduck" },
     { src = "https://github.com/rebelot/kanagawa.nvim" },
     { src = "https://github.com/eldritch-theme/eldritch.nvim" },
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/nvim-tree/nvim-web-devicons" },
     { src = "https://github.com/folke/which-key.nvim" },
-    { src = "https://github.com/nvim-lua/plenary.nvim" },
-    { src = "https://github.com/nvim-telescope/telescope.nvim" },
-    { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
     { src = "https://github.com/neovim/nvim-lspconfig" },
     { src = "https://github.com/windwp/nvim-autopairs" },
-    { src = "https://github.com/jake-stewart/multicursor.nvim", version = "1.0" },
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+    { src = "https://github.com/folke/flash.nvim" },
+    { src = "https://github.com/echasnovski/mini.surround" },
 })
 
 require("keymaps")
@@ -46,11 +46,12 @@ require("theme")
 
 require("plugins.themes")
 require("plugins.snacks")
-require("plugins.telescope")
 require("plugins.which-key")
 require("plugins.lsp")
-require("plugins.autopairs")
-require("plugins.multicursor")
+require("plugins.treesitter")
+require("plugins.flash")
+require("plugins.surround")
+require("nvim-autopairs").setup({})
 
 vim.api.nvim_create_autocmd("UIEnter", {
     once = true,
